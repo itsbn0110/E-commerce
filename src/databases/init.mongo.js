@@ -1,4 +1,3 @@
-'use strict'
 import mongoose from 'mongoose'
 import config from '../configs/mongoConfig.js'
 const connectionString =`mongodb://${config.host}:${config.port}/${config.name}`

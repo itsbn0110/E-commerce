@@ -1,11 +1,11 @@
 @url_dev = http://localhost:3055/api/v1
 
 POST {{url_dev}}/shop/signup
-
 Content-Type: application/json
+X-API-Key: 147adf12b69aa8f8b76ed54c484a7ace7498366537d3f3fd69e0f501123dc113c74e7dd344f03555f9ce879b309bb058d84fecc7d330b13e0ce77c919633045e
 
 {
-    "name": "shop bao",
-    "email": "baoshop@gmail.com",
+    "name": "sho11p",
+    "email": "bao1811@gmail.com",
     "password": "123456"
 }

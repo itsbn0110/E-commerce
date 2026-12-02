@@ -1,10 +1,10 @@
-import {model, Schema} from 'mongoose'
+import { model, Schema } from 'mongoose'
 
-const DOCUMENT_NAME= 'Key'
-const COLLECTION_NAME ='Keys'
+const DOCUMENT_NAME = 'Key'
+const COLLECTION_NAME = 'Keys'
 
 const keyTokenSchema = new Schema({
-    users: {
+    user: {
         type: Schema.Types.ObjectId,
         required: true,
         ref: 'Shop'
@@ -13,9 +13,14 @@ const keyTokenSchema = new Schema({
         type: String,
         required: true
     },
-    refreshToken: {
-        type: Array, default: []
-    }
+    privateKey: {
+        type: String,
+        required: true
+    },
+    refreshTokensUsed: {
+        type: Array, default: [] // RT da dc su dung
+    },
+    refreshToken: { type: String, required: true }
 
 }, {
     timestamps: true,
