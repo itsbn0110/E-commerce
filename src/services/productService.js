@@ -1,5 +1,6 @@
 import { BadRequestError } from "../core/errorResponse.js";
 import { product, clothing, electronic, furniture } from "../models/productModel.js";
+import InventoryRepository from "../models/repository/inventoryRepository.js";
 import ProductRepository from "../models/repository/productRepository.js";
 import { removeUndefindedObject, updateNestedObjectParser } from "../utils/index.js";
 
@@ -94,7 +95,16 @@ class Product {
     }
 
     async createProduct(product_id) {
-        return await product.create({ ...this, _id: product_id })
+        const newProduct = await product.create({ ...this, _id: product_id })
+        if (newProduct) {
+            await InventoryRepository.insertInventory({
+                productId: newProduct._id,
+                shopId: this.product_shop,
+                stock: this.product_quantity
+            })
+        }
+
+        return newProduct
     }
 
     async updateProduct(productId, payload) {

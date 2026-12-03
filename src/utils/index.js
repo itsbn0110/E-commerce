@@ -1,26 +1,29 @@
-import _ from 'lodash'
+import _ from "lodash";
 
 const getInfoData = ({ fields = [], object = {} }) => {
-    return _.pick(object, fields)
-}
+  return _.pick(object, fields);
+};
 
 const getSelectData = (select = []) => {
-    return Object.fromEntries(select.map(el => [el, 1]))
-}
+  return Object.fromEntries(select.map((el) => [el, 1]));
+};
 
 const getUnSelectData = (select = []) => {
-    return Object.fromEntries(select.map(el => [el, 0]))
-}
+  return Object.fromEntries(select.map((el) => [el, 0]));
+};
 
 const removeUndefindedObject = (obj) => {
-    Object.keys(obj).forEach(k => {
-        if (obj[k] == null) delete obj[k]
-    })
-    return obj
-}
+  Object.keys(obj).forEach((k) => {
+    if (obj[k] == null) delete obj[k];
+  });
+  return obj;
+};
 
+const convertIdToMongooseObjectId = (id) => {
+  return new mongoose.Types.ObjectId(id);
+};
 /**
- * 
+ * Parses a nested object and updates it with a flattened structure
 
     {
         a: 1,
@@ -42,27 +45,31 @@ const removeUndefindedObject = (obj) => {
     }
  */
 
-const updateNestedObjectParser = obj => {
-    const final = {}
-    Object.keys(obj).forEach(k => {
-        if (typeof obj[k] === 'object' && obj[k] !== null && !Array.isArray(obj[k])) {
-            const response = updateNestedObjectParser(obj[k])
-            Object.keys(response).forEach(a => {
-                final[`${k}.${a}`] = response[a]
-            })
-        } else {
-            final[k] = obj[k]
-        }
-    })
+const updateNestedObjectParser = (obj) => {
+  const final = {};
+  Object.keys(obj).forEach((k) => {
+    if (
+      typeof obj[k] === "object" &&
+      obj[k] !== null &&
+      !Array.isArray(obj[k])
+    ) {
+      const response = updateNestedObjectParser(obj[k]);
+      Object.keys(response).forEach((a) => {
+        final[`${k}.${a}`] = response[a];
+      });
+    } else {
+      final[k] = obj[k];
+    }
+  });
 
-    return final
-}
-
+  return final;
+};
 
 export {
-    getInfoData,
-    getSelectData,
-    getUnSelectData,
-    removeUndefindedObject,
-    updateNestedObjectParser
-}
+  getInfoData,
+  getSelectData,
+  getUnSelectData,
+  removeUndefindedObject,
+  updateNestedObjectParser,
+  convertIdToMongooseObjectId,
+};
