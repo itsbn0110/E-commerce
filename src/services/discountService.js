@@ -207,6 +207,40 @@ class DiscountService {
       finalAmount: totalOrderValue - discountAmount,
     };
   };
+
+  static deleteDiscountCode = async (discountId, shopId) => {
+    const deletedDiscount = await discountModel.findOneAndDelete({
+      _id: convertIdToMongooseObjectId(discountId),
+      discount_shop_id: convertIdToMongooseObjectId(shopId),
+    });
+    return deletedDiscount;
+  };
+
+  static async cancelDiscountCode({ code, shopId, userId }) {
+    const foundDiscount = await discountModel.findOne({
+      discount_code: code,
+      discount_shop_id: convertIdToMongooseObjectId(shopId),
+    });
+    if (!foundDiscount) {
+      throw new NotFoundError("Discount code not found");
+    }
+
+    const result = await discountModel.findByIdAndUpdate(
+      foundDiscount._id,
+      {
+        $pull: {
+          discount_users_used: { user_id: convertIdToMongooseObjectId(userId) },
+        },
+        $inc: {
+          discount_max_uses: 1,
+          discount_uses_count: -1,
+        },
+      },
+      { new: true },
+    );
+
+    return result;
+  }
 }
 
 export default DiscountService;
